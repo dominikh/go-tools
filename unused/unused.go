@@ -728,6 +728,9 @@ func (g *graph) read(node ast.Node, by types.Object) {
 	case *ast.BinaryExpr:
 		g.read(node.X, by)
 		g.read(node.Y, by)
+		if node.Op == token.EQL || node.Op == token.NEQ {
+			g.useAllFieldsRecursively(g.info.TypeOf(node.X), by)
+		}
 
 	case *ast.CompositeLit:
 		g.read(node.Type, by)

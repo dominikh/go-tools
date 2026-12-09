@@ -86,6 +86,22 @@ type t22 struct { //@ used("t22", false)
 	f222 int //@ quiet("f222")
 }
 
+type t23 struct { //@ used("t23", true)
+	f231 bool   //@ used("f231", true)
+	f232 int    //@ used("f232", true)
+	f233 string //@ used("f233", true)
+	f234 t24    //@ used("f234", true)
+	f235 [1]t24 //@ used("f235", true)
+}
+
+type t24 struct { //@ used("t24", true)
+	f241 int //@ used("f241", true)
+}
+
+func compare(a, b t23) { //@ used("compare", true), used("a", true), used("b", true)
+	_ = a == b
+}
+
 func foo() { //@ used("foo", true)
 	_ = t10{1}
 	_ = t21{f212: 1}
@@ -118,6 +134,7 @@ func foo() { //@ used("foo", true)
 	_ = t18{f181: 1}
 	_ = []m2{{"a": {1}}}
 	_ = [][]m3{{{"a": {1}}}}
+	compare(t23{}, t23{})
 }
 
 func init() { foo() } //@ used("init", true)
