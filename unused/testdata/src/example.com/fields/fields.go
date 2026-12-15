@@ -86,6 +86,37 @@ type t22 struct { //@ used("t22", false)
 	f222 int //@ quiet("f222")
 }
 
+type t23 struct { //@ used("t23", true)
+	f231 bool   //@ used("f231", true)
+	f232 int    //@ used("f232", true)
+	f233 string //@ used("f233", true)
+	f234 t24    //@ used("f234", true)
+	f235 [1]t24 //@ used("f235", true)
+}
+
+type t24 struct { //@ used("t24", true)
+	f241 int //@ used("f241", true)
+}
+
+type t25 struct { //@ used("t25", true)
+	f251 int    //@ used("f251", true)
+	f252 [1]t26 //@ used("f252", true)
+}
+
+type t26 struct { //@ used("t26", true)
+	f261 int //@ used("f261", true)
+}
+
+type m4 map[t25]bool //@ used("m4", true)
+
+func compare(a, b t23) { //@ used("compare", true), used("a", true), used("b", true)
+	_ = a == b
+}
+
+func lookup(m m4, key t25) bool { //@ used("lookup", true), used("m", true), used("key", true)
+	return m[key]
+}
+
 func foo() { //@ used("foo", true)
 	_ = t10{1}
 	_ = t21{f212: 1}
@@ -118,6 +149,8 @@ func foo() { //@ used("foo", true)
 	_ = t18{f181: 1}
 	_ = []m2{{"a": {1}}}
 	_ = [][]m3{{{"a": {1}}}}
+	compare(t23{}, t23{})
+	_ = lookup(m4{}, t25{})
 }
 
 func init() { foo() } //@ used("init", true)
