@@ -70,14 +70,19 @@ func Dereference(T types.Type) types.Type {
 	return T
 }
 
-// DereferenceR returns a pointer's element type; otherwise it returns
-// T. If the element type is itself a pointer, DereferenceR will be
-// applied recursively.
+// DereferenceR follows pointer types starting at T and returns the first
+// non-pointer type. If the chain forms a cycle, it returns the first type
+// encountered twice.
 func DereferenceR(T types.Type) types.Type {
-	if p, ok := T.Underlying().(*types.Pointer); ok {
-		return DereferenceR(p.Elem())
+	seen := make(map[types.Type]bool)
+	for {
+		p, ok := T.Underlying().(*types.Pointer)
+		if !ok || seen[T] {
+			return T
+		}
+		seen[T] = true
+		T = p.Elem()
 	}
-	return T
 }
 
 func IsObject(obj types.Object, name string) bool {
