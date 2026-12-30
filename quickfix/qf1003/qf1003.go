@@ -122,6 +122,11 @@ nodeLoop:
 			continue nodeLoop
 		}
 
+		// An untyped nil can be compared for equality but cannot be a switch tag.
+		if pass.TypesInfo.Types[x].IsNil() {
+			continue nodeLoop
+		}
+
 		// Note that we insert the switch statement as the first text edit instead of the last one so that gopls has an
 		// easier time converting it to an LSP-conforming edit.
 		//

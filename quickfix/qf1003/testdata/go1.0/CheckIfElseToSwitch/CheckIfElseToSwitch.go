@@ -43,3 +43,19 @@ func fn() {
 	if x == 1 || x == 2 {
 	}
 }
+
+func nilTag(a, b error) {
+	if nil == a {
+	} else if nil == b {
+	}
+
+	if (nil) == a {
+	} else if (nil) == b {
+	}
+}
+
+func shadowedNil(nil int) {
+	if nil == 1 { //@ diag(`could use tagged switch on nil`)
+	} else if nil == 2 {
+	}
+}
