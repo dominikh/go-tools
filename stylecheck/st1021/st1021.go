@@ -85,8 +85,15 @@ func run(pass *analysis.Pass) (any, error) {
 				}
 			}
 
+			hasTypeNamePrefix := func(s string) bool {
+				if strings.HasPrefix(s, node.Name.Name+" ") {
+					return true
+				}
+				return node.TypeParams != nil && strings.HasPrefix(s, node.Name.Name+"[")
+			}
+
 			// Check comment before we strip articles in case the type's name is an article.
-			if strings.HasPrefix(text, node.Name.Name+" ") {
+			if hasTypeNamePrefix(text) {
 				return false
 			}
 
@@ -98,7 +105,7 @@ func run(pass *analysis.Pass) (any, error) {
 					break
 				}
 			}
-			if !strings.HasPrefix(s, node.Name.Name+" ") {
+			if !hasTypeNamePrefix(s) {
 				report.Report(pass, doc, fmt.Sprintf(`comment on exported type %s should be of the form "%s ..." (with optional leading article)`, node.Name.Name, node.Name.Name), report.FilterGenerated())
 			}
 			return false
